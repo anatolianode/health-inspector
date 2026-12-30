@@ -35,8 +35,10 @@ python3 build.py
 node --test tests/*.test.js
 ```
 
-Results in this development workspace: **41/41 tests passed (29 parser/core, 12 simulated DOM-contract/static checks)**. These used synthetic inputs based on the documented text grammar, not actual validator output. No live validator was accessed, queried or modified.
+**Verified tests (December 30, 2026):** 41/41 deterministic tests passed (29 parser/core, 12 simulated DOM-contract/static checks), plus 12/12 real Chromium browser scenarios. The browser suite in `tests/browser_test.py` tested offline operation, filtering, language switching, untrusted input, snapshot comparison, safe export, file import, a mobile-width viewport, and no outgoing requests or page errors. A reviewed actual Doctor report was also checked locally; it is not included in this repository. No live validator was accessed, queried or modified by these tests.
 
-An optional real-browser Playwright suite is provided in `tests/browser_test.py`. It requires Python Playwright and Chromium; set CHROMIUM_PATH to an installed Chromium executable if necessary. It could not run in this environment because the Chromium launcher pointed to a missing binary. Real browser rendering, offline runtime networking and mobile compatibility remain unverified pending that suite and a real reviewed sample. The DOM contract tests do not substitute for browser rendering.
+[GitHub Actions test results](https://github.com/anatolianode/health-inspector/actions/runs/52832356441). To reproduce the real-browser suite, install Python Playwright and its Chromium browser, then run `python tests/browser_test.py`. Set `CHROMIUM_PATH` only if using a separately installed Chromium executable. Real iPhone Safari and other browser engines have not yet been tested.
 
-Before public release: test a reviewed actual Doctor report from the installed Heartwood release and complete the real-browser suite. Confirm licensing before publishing source.
+## License
+
+A redistribution license has not yet been selected. Source is publicly viewable; do not assume an open-source license.
