@@ -1,0 +1,28 @@
+name: Real browser test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and deterministic tests
+        run: |
+          python build.py
+          git diff --exit-code -- index.html
+          node --test tests/*.test.js
+      - name: Install test browser
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Run offline browser suite
+        run: python -u tests/browser_test.py
