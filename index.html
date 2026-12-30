@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AnatoliaNode Health Inspector</title>
+<style>
+:root{color-scheme:dark;--bg:#0e141c;--panel:#151e29;--line:#2a3847;--text:#ecf2fa;--muted:#a8b5c5;--teal:#50dec3;--red:#ff8d92;--amber:#f4bd69;--blue:#9bb9ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,sans-serif}button,textarea,select,input{font:inherit}button,select{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}button{border:1px solid var(--line);border-radius:8px;background:#22303f;color:var(--text);padding:10px 14px;font-weight:650}button.primary{background:var(--teal);color:#10221f;border-color:var(--teal)}button:hover{filter:brightness(1.12)}button:disabled{opacity:.45;cursor:not-allowed}a{color:var(--teal)}header{border-bottom:1px solid var(--line);padding:16px 0;background:#111923}.wrap{max-width:1140px;margin:auto;padding:0 24px}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:700}.mark{height:33px;width:33px;border-radius:10px;background:#173d39;display:grid;place-items:center;color:var(--teal);font-size:19px}.lang{font-size:13px}main{padding-block:36px!important}h1{font-size:clamp(27px,4.8vw,43px);letter-spacing:-.04em;margin:0 0 5px;line-height:1.18}h2{font-size:19px;letter-spacing:-.02em;margin:0 0 12px}h3{font-size:15px;margin:0}.muted{color:var(--muted)}.small{font-size:13px}.intro{margin:0 0 25px;max-width:760px}.local{color:var(--teal);font-size:13px;display:inline-flex;align-items:center;gap:7px}.dot{width:8px;height:8px;background:var(--teal);border-radius:50%}.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}.stack{display:grid;gap:16px}label{display:block;font-size:13px;font-weight:650;margin:0 0 6px;color:var(--muted)}textarea{width:100%;min-height:136px;resize:vertical;background:#101821;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:11px;font:12px/1.55 ui-monospace,monospace;overflow-wrap:anywhere}input[type=file]{width:100%;max-width:100%;font-size:12px;color:var(--muted)}input::file-selector-button{background:#263645;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px 10px;margin-right:8px}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.actions>*{min-width:0}.command{background:#0e1720;border:1px solid var(--line);border-radius:8px;padding:12px;font:12px/1.6 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}.hint{margin:7px 0 0}.error{color:var(--red);margin:8px 0 0;font-size:13px}.empty{min-height:290px;display:grid;place-items:center;text-align:center}.empty-inner{max-width:350px}.bigmark{font-size:38px;color:var(--teal);margin-bottom:12px}.banner{padding:12px;border:1px solid #745b34;border-radius:9px;color:var(--amber);background:#32291c;margin-bottom:12px;font-size:13px}.statushead{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}.status{font-weight:750;font-size:24px;letter-spacing:-.03em}.pass{color:var(--teal)}.fail{color:var(--red)}.warn{color:var(--amber)}.unknown{color:var(--blue)}.skipped{color:var(--muted)}.counts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:15px 0}.metric{background:#101821;border:1px solid var(--line);border-radius:9px;padding:10px;min-width:0}.metric strong{font-size:24px;display:block;line-height:1.2}.metric span{font-size:10px;letter-spacing:.04em;font-weight:700}.track{height:8px;display:flex;overflow:hidden;border-radius:4px;background:#293748}.track>div{height:100%;min-width:0}.track .pass{background:var(--teal)}.track .fail{background:var(--red)}.track .warn{background:var(--amber)}.track .unknown{background:var(--blue)}.track .skipped{background:#778697}.search{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}input[type=search], select{background:#101821;color:var(--text);padding:8px 10px;border:1px solid var(--line);border-radius:7px;min-width:0}input[type=search]{flex:1 1 130px;max-width:100%}.rowcheck{border-top:1px solid var(--line);padding:11px 0;display:grid;grid-template-columns:83px minmax(0,1fr);gap:9px}.checkpill{font-size:11px;font-weight:750;align-self:start;text-align:center;border:1px solid currentColor;border-radius:5px;padding:3px 4px}.detail{font-size:13px;color:var(--muted);margin:5px 0 0;overflow-wrap:anywhere;white-space:pre-wrap}.identifier{font:600 13px ui-monospace,monospace;overflow-wrap:anywhere}.group{font-size:11px;color:var(--muted)}.diff{font-size:12px;border-top:1px solid var(--line);padding:9px 0;overflow-wrap:anywhere}.headertext{font:12px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}.hide{display:none!important}footer{margin-top:26px;border-top:1px solid var(--line);padding:17px 0;color:var(--muted);font-size:12px}details summary{cursor:pointer;font-weight:650}details{padding-top:12px;border-top:1px solid var(--line)}.share-note{font-size:12px;color:var(--muted);margin:9px 0 0}.divider{border:0;border-top:1px solid var(--line);margin:14px 0}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.wrap{padding:0 15px}main{padding-block:22px!important}.panel{padding:15px}.counts{gap:5px}.metric{padding:8px 5px}.metric span{font-size:9px}.metric strong{font-size:21px}.rowcheck{grid-template-columns:72px minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><div class="brand"><span class="mark" aria-hidden="true">A</span><span>AnatoliaNode</span></div><button id="lang" class="lang" aria-label="Switch language">Türkçe</button></div></header>
+<main class="wrap">
+<div class="local"><span class="dot"></span><span data-i="local">Offline · on your device</span></div>
+<h1>Health Inspector</h1><p class="intro muted" data-i="intro">Understand Heartwood Doctor reports, prioritize findings and compare snapshots without connecting to a validator.</p>
+<div class="layout">
+<aside class="stack">
+<section class="panel"><h2 data-i="import">Import a report</h2>
+<label for="input" data-i="paste">Paste the complete Doctor text report</label><textarea id="input" spellcheck="false" autocomplete="off" placeholder="heartwood doctor: …"></textarea>
+<label for="file" data-i="file">Or choose a text file</label><input id="file" type="file" accept=".txt,.log,text/plain">
+<div class="actions" style="margin-top:14px"><button class="primary" id="analyze" data-i="analyze">Analyze</button><button id="demo" data-i="demo">Try sample</button><button id="clear" data-i="clear">Clear</button></div>
+<p id="err" class="error" role="alert" hidden></p>
+<p class="hint small muted" data-i="format">Supported: documented complete plain-text reports. No JSON or partial terminal excerpts in this version.</p>
+<hr class="divider"><details><summary data-i="make">How to generate a report</summary><p class="small muted" data-i="makeNote">On your own node, as its existing Linux user, run the official read-only command. Review its output locally and copy only the report.</p><pre class="command">heartwood doctor --network testnet --hide-identity</pre><p class="small muted" data-i="makeNote2">Use your existing instance selection if needed. Do not run as root, change the node, or paste keys or seed phrases.</p></details>
+</section>
+<section class="panel"><h2 data-i="compare">Compare snapshots</h2><label for="previous" data-i="previous">Paste an earlier complete text report</label><textarea id="previous" spellcheck="false" autocomplete="off" placeholder="heartwood doctor: …"></textarea><div class="actions" style="margin-top:10px"><button id="compare" data-i="compareBtn">Compare</button><button id="clearPrev" data-i="clear">Clear</button></div><p id="compareErr" class="error" role="alert" hidden></p><p class="hint small muted" data-i="compareHint">Use the same node, profile and checks. Changed statuses are not proof of improvement or deterioration.</p></section>
+</aside>
+<div class="stack">
+<section id="empty" class="panel empty"><div class="empty-inner"><div class="bigmark" aria-hidden="true">▤</div><h2 data-i="empty">No report loaded</h2><p class="muted" data-i="emptyDesc">Import a full report or open the clearly labeled synthetic sample.</p></div></section>
+<section id="overview" class="panel hide" aria-live="polite"><div id="demoBanner" class="banner hide" data-i="demoBanner">SIMULATED SAMPLE — not live validator data.</div><div class="statushead"><div><div class="small muted" data-i="report">Report status</div><div id="status" class="status"></div></div><span id="number" class="small muted"></span></div><p id="header" class="headertext muted"></p><div class="counts" id="counts"></div><div id="track" class="track" role="img"></div><p id="summaryHint" class="small muted"></p><div class="actions"><button id="save" data-i="save">Download safe summary</button></div><p class="share-note" data-i="safeNote">Exports counts and recognized check IDs/statuses only. Raw evidence and identities are excluded. Review before sharing.</p></section>
+<section id="findings" class="panel hide"><h2 data-i="findings">Findings</h2><div class="search"><input id="search" type="search" aria-label="Filter findings"><select id="filter" aria-label="Status"><option value="all" data-i="all">All statuses</option><option>FAIL</option><option>WARN</option><option>UNKNOWN</option><option>PASS</option><option>SKIPPED</option></select><select id="group" aria-label="Area"><option value="all" data-i="areas">All areas</option><option value="host" data-i="host">Host & clock</option><option value="keys" data-i="keys">Keys & configuration</option><option value="relay" data-i="relay">Relay & versions</option><option value="forger" data-i="forger">Forger & quorum</option><option value="network" data-i="network">Network & firewall</option><option value="other" data-i="other">Other</option></select></div><p id="visible" class="small muted"></p><div id="rows"></div></section>
+<section id="diffpanel" class="panel hide"><h2 data-i="changes">Snapshot differences</h2><div id="diffs"></div><p class="small muted" data-i="diffHint">Comparison covers status counts by check ID only. Missing checks may be due to scope or version changes.</p></section>
+</div>
+</div>
+<footer><span data-i="footer">Independent community tool · v0.1.0 · Not an official IceRoot product or a security audit. Report evidence may be incomplete or stale.</span> <a href="https://docs.iceroot.com/validators/doctor/" target="_blank" rel="noopener noreferrer" data-i="docs">Official Doctor reference</a></footer>
+</main>
+<script>
+/* AnatoliaNode Health Inspector — independent offline report reader. */
+(function(root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.HealthInspector = api;
+})(globalThis, function() {
+  'use strict';
+  const statuses = ['FAIL','WARN','UNKNOWN','PASS','SKIPPED'];
+  const groups = {
+    host: 'clock.sync clock.vs-chain clock.symptoms disk.space disk.other disk.inodes disk.type disk.slow-writes host.resources host.memory host.open-files host.user',
+    keys: 'keys.file keys.dir keys.stray config.load config.log-level config.run-dir',
+    relay: 'process.roles process.core-role relay.start-errors sync.state sync.forks version.floor version.installed version.build version.peers onboarding.sync-proof',
+    forger: 'slots.active slots.missed forger.hosts forger.link forger.link-history forger.one-key-one-forger forger.signing-record forger.start-errors quorum.forging-allowed quorum.attestation quorum.reach',
+    network: 'peers.count peers.height peers.diversity net.p2p-listen net.api-exposure net.forger-no-listener net.remote-access net.firewall net.reachable'
+  };
+  const known = new Set(Object.values(groups).join(' ').split(' '));
+  const idPattern = /^[a-z][a-z0-9_]*(?:\.[a-z0-9_-]+)+$/;
+  const maxLength = 2 * 1024 * 1024;
+  function count(rows) {
+    const out = Object.fromEntries(statuses.map(s => [s,0]));
+    for (const row of rows) out[row.status]++;
+    return out;
+  }
+  function assertCounts(rows, declared) {
+    const actual = count(rows);
+    if (statuses.some(s => declared[s] !== actual[s])) throw new Error('COUNT_MISMATCH');
+  }
+  function parse(raw) {
+    if (typeof raw !== 'string' || !raw.trim()) throw new Error('EMPTY');
+    if (raw.length > maxLength) throw new Error('TOO_LARGE');
+    const clean = raw.replace(/^\uFEFF/,'').replace(/\x1b\[[0-9;]*m/g,'').replace(/\r\n?/g,'\n').trim();
+    if (clean.startsWith('{')) throw new Error('JSON_UNSUPPORTED');
+    if (/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(clean)) throw new Error('CONTROL_CHAR');
+    const lines = clean.split('\n');
+    // Require documented header and complete summary, including all five statuses.
+    if (!/^heartwood doctor:\s*\S/i.test(lines[0].trim())) throw new Error('BAD_HEADER');
+    const header = lines[0].trim();
+    const rows = [];
+    let declared = null;
+    for (let i=1; i<lines.length; i++) {
+      const line = lines[i].trim();
+      if (!line) continue;
+      if (declared) throw new Error('TRAILING_CONTENT');
+      const sm = /^Summary:\s*(\d+)\s+fail,\s*(\d+)\s+warn,\s*(\d+)\s+pass,\s*(\d+)\s+unknown,\s*(\d+)\s+skipped\.?(?:\s+More:.*)?$/i.exec(line);
+      if (sm) {
+        declared = { FAIL:+sm[1], WARN:+sm[2], PASS:+sm[3], UNKNOWN:+sm[4], SKIPPED:+sm[5] };
+        continue;
+      }
+      const m = /^(FAIL|WARN|UNKNOWN|PASS|SKIPPED)\s+(\S+)\s+(.+)$/i.exec(line);
+      if (!m || !idPattern.test(m[2]) || m[2].length > 120) throw new Error('UNRECOGNIZED_LINE');
+      const status = m[1].toUpperCase(), id = m[2];
+      rows.push({id,status,detail:m[3]});
+      if (rows.length>2000) throw new Error('TOO_MANY');
+    }
+    if (!rows.length) throw new Error('NO_FINDINGS');
+    if (!declared) throw new Error('MISSING_SUMMARY');
+    assertCounts(rows,declared);
+    return {header,rows,counts:count(rows),kind:'text',demo:header.includes('DEMONSTRATION ONLY')};
+  }
+  function group(id) {
+    if (id.startsWith('clock.')||id.startsWith('disk.')||id.startsWith('host.')) return 'host';
+    if (id.startsWith('keys.')||id.startsWith('config.')) return 'keys';
+    if (/^(process|relay|sync|version|onboarding)\./.test(id)) return 'relay';
+    if (/^(slots|forger|quorum)\./.test(id)) return 'forger';
+    if (/^(peers|net)\./.test(id)) return 'network';
+    return 'other';
+  }
+  function overall(report) {
+    if (!report) return 'EMPTY';
+    if (report.counts.FAIL) return 'FAIL';
+    if (report.counts.WARN) return 'WARN';
+    if (report.counts.UNKNOWN) return 'UNKNOWN';
+    if (!report.counts.PASS) return 'SKIPPED';
+    return 'PASS';
+  }
+  function compare(current, previous) {
+    const bucket = report => {
+      const map = new Map();
+      for (const row of report.rows) {
+        if (!map.has(row.id)) map.set(row.id,[]);
+        map.get(row.id).push(row);
+      }
+      return map;
+    };
+    const a=bucket(current), b=bucket(previous);
+    const list=[];
+    for (const id of new Set([...a.keys(),...b.keys()])) {
+      const beforeRows=b.get(id)||[], afterRows=a.get(id)||[];
+      const before=count(beforeRows), after=count(afterRows);
+      const type=!beforeRows.length?'added':!afterRows.length?'removed':statuses.some(s=>before[s]!==after[s])?'changed':'same';
+      list.push({id,type,before,after});
+    }
+    return list.sort((x,y)=>x.id.localeCompare(y.id));
+  }
+  // Safe-by-construction export: allowlisted IDs and enumerated statuses only.
+  // No free text, report headers, unknown IDs, timestamps or host/validator identities.
+  function safeSummary(report) {
+    const checks = Object.create(null);
+    let omitted=0;
+    for (const row of report.rows) {
+      if (!known.has(row.id)) { omitted++; continue; }
+      if (!checks[row.id]) checks[row.id]=Object.fromEntries(statuses.map(s=>[s,0]));
+      checks[row.id][row.status]++;
+    }
+    return {format:'anatolianode-inspector-summary/1',simulated:!!report.demo,counts:{...report.counts},checks,omittedUnknownIdentifiers:omitted};
+  }
+  const demo = 'heartwood doctor: DEMONSTRATION ONLY, synthetic report, last 60 minutes\n'+
+    'PASS    process.roles             Simulated: relay and forger are running.\n'+
+    'PASS    sync.state                Simulated: relay is synchronized.\n'+
+    'PASS    clock.sync                Simulated: clock is synchronized.\n'+
+    'PASS    disk.space                Simulated: sufficient free space.\n'+
+    'PASS    quorum.attestation        Simulated: attestation observed.\n'+
+    'WARN    net.firewall              Simulated: local firewall status requires review.\n'+
+    'UNKNOWN peers.count               Simulated: peer data not disclosed.\n'+
+    'SKIPPED onboarding.sync-proof     Simulated: not requested in this profile.\n'+
+    'Summary: 0 fail, 1 warn, 5 pass, 1 unknown, 1 skipped.';
+  return {statuses,parse,count,group,overall,compare,safeSummary,demo,maxLength};
+});
+
+</script>
+<script>
+(() => {
+'use strict';
+const H=HealthInspector, $=id=>document.getElementById(id);
+const translations={
+en:{
+local:'Offline · on your device',intro:'Understand Heartwood Doctor reports, prioritize findings and compare snapshots without connecting to a validator.',
+import:'Import a report',paste:'Paste the complete Doctor text report',file:'Or choose a text file',analyze:'Analyze',demo:'Try sample',clear:'Clear',format:'Supported: documented complete plain-text reports. No JSON or partial terminal excerpts in this version.',
+make:'How to generate a report',makeNote:'On your own node, as its existing Linux user, run the official read-only command. Review its output locally and copy only the report.',makeNote2:'Use your existing instance selection if needed. Do not run as root, change the node, or paste keys or seed phrases.',
+compare:'Compare snapshots',previous:'Paste an earlier complete text report',compareBtn:'Compare',compareHint:'Use the same node, profile and checks. Changed statuses are not proof of improvement or deterioration.',
+empty:'No report loaded',emptyDesc:'Import a full report or open the clearly labeled synthetic sample.',demoBanner:'SIMULATED SAMPLE — not live validator data.',report:'Report status',save:'Download safe summary',
+safeNote:'Exports counts and recognized check IDs/statuses only. Raw evidence and identities are excluded. Review before sharing.',findings:'Findings',all:'All statuses',areas:'All areas',host:'Host & clock',keys:'Keys & configuration',relay:'Relay & versions',forger:'Forger & quorum',network:'Network & firewall',other:'Other',changes:'Snapshot differences',diffHint:'Comparison covers status counts by check ID only. Missing checks may be due to scope or version changes.',
+footer:'Independent community tool · v0.1.0 · Not an official IceRoot product or a security audit. Report evidence may be incomplete or stale.',docs:'Official Doctor reference',
+filterText:'Search check or evidence',FAIL:'Failure reported',WARN:'Attention needed',UNKNOWN:'Unconfirmed checks',PASS:'No warning or failure reported',SKIPPED:'All findings skipped',checked:'findings',of:'of',none:'No matching findings.',summaryHint:'UNKNOWN and SKIPPED do not mean PASS. Treat evidence as untrusted text; verify before taking action.',
+peerNote:'Peer disclosure may be disabled by design. Do not enable it just to clear an UNKNOWN result.',added:'Added',removed:'Removed',changed:'Changed',same:'Unchanged',noDiff:'No status-count changes found.',absent:'Not reported',currentFirst:'Analyze the current report first.',mixed:'Do not compare a synthetic sample with another report.',
+EMPTY:'Paste a complete report first.',TOO_LARGE:'Report exceeds the 2 MiB limit.',JSON_UNSUPPORTED:'JSON is not supported yet. Use a complete text report.',CONTROL_CHAR:'Unexpected control characters.',BAD_HEADER:'Missing or invalid Doctor header.',TRAILING_CONTENT:'Unexpected content after the summary.',UNRECOGNIZED_LINE:'Unrecognized finding or wrapped line. Paste the complete raw text.',TOO_MANY:'Too many findings.',NO_FINDINGS:'No findings in report.',MISSING_SUMMARY:'Missing complete summary.',COUNT_MISMATCH:'Summary counts do not match findings. Report may be truncated.',FILE:'Could not read the file.'
+},
+tr:{
+local:'Çevrimdışı · cihazınızda',intro:'Validatora bağlanmadan Heartwood Doctor raporlarını inceleyin, bulguları önceliklendirin ve iki raporu karşılaştırın.',
+import:'Rapor içe aktar',paste:'Doctor raporunun tam metnini yapıştırın',file:'Veya metin dosyası seçin',analyze:'Analiz et',demo:'Örnek rapor',clear:'Temizle',format:'Desteklenen biçim: belgelenmiş tam metin raporu. Bu sürüm JSON veya eksik terminal çıktılarını kabul etmez.',
+make:'Rapor nasıl oluşturulur?',makeNote:'Kendi node kullanıcınızla resmi, salt okunur komutu çalıştırın. Çıktıyı yerel olarak inceleyin ve yalnızca raporu kopyalayın.',makeNote2:'Gerekliyse mevcut instance seçiminizi kullanın. Root olarak çalıştırmayın; node ayarlarını değiştirmeyin ve anahtar veya kurtarma kelimeleri yapıştırmayın.',
+compare:'Raporları karşılaştır',previous:'Önceki tam metin raporunu yapıştırın',compareBtn:'Karşılaştır',compareHint:'Aynı node, profil ve kontrolleri kullanın. Durum farkları tek başına iyileşme veya kötüleşme kanıtı değildir.',
+empty:'Rapor yüklenmedi',emptyDesc:'Tam bir rapor yükleyin ya da açıkça etiketlenmiş sentetik örneği açın.',demoBanner:'SENTETİK ÖRNEK — canlı validator verisi değildir.',report:'Rapor durumu',save:'Paylaşım özeti indir',
+safeNote:'Yalnızca sayılar ve tanınan kontrol kimlikleri/durumları dışa aktarılır. Ham bulgular ve kimlikler dahil değildir. Paylaşmadan önce inceleyin.',findings:'Bulgular',all:'Tüm durumlar',areas:'Tüm alanlar',host:'Sunucu ve saat',keys:'Anahtar ve yapılandırma',relay:'Relay ve sürümler',forger:'Forger ve quorum',network:'Ağ ve güvenlik duvarı',other:'Diğer',changes:'Rapor farkları',diffHint:'Karşılaştırma yalnızca kontrol kimliği başına durum sayılarını kapsar. Eksik kontrollerin nedeni kapsam veya sürüm farkı olabilir.',
+footer:'Bağımsız topluluk aracı · v0.1.0 · Resmi IceRoot ürünü veya güvenlik denetimi değildir. Rapor eski veya eksik olabilir.',docs:'Resmi Doctor belgeleri',
+filterText:'Kontrol veya bulgu ara',FAIL:'Hata bildirildi',WARN:'İnceleme gerekiyor',UNKNOWN:'Doğrulanmamış kontroller',PASS:'Uyarı veya hata bildirilmedi',SKIPPED:'Tüm bulgular atlandı',checked:'bulgu',of:'/',none:'Eşleşen bulgu yok.',summaryHint:'UNKNOWN ve SKIPPED, PASS anlamına gelmez. Bulgular güvenilmeyen metin içerebilir; işlem yapmadan önce doğrulayın.',
+peerNote:'Peer bilgileri tasarım gereği gizli olabilir. UNKNOWN sonucunu kaldırmak için paylaşımı açmayın.',added:'Eklendi',removed:'Kaldırıldı',changed:'Değişti',same:'Değişmedi',noDiff:'Durum sayılarında fark bulunmadı.',absent:'Raporda yok',currentFirst:'Önce güncel raporu analiz edin.',mixed:'Sentetik örneği başka bir raporla karşılaştırmayın.',
+EMPTY:'Önce tam raporu yapıştırın.',TOO_LARGE:'Rapor 2 MiB sınırını aşıyor.',JSON_UNSUPPORTED:'JSON henüz desteklenmiyor. Tam metin raporu kullanın.',CONTROL_CHAR:'Beklenmedik kontrol karakterleri.',BAD_HEADER:'Doctor başlığı eksik veya geçersiz.',TRAILING_CONTENT:'Özetten sonra beklenmedik içerik var.',UNRECOGNIZED_LINE:'Bilinmeyen bulgu veya satır bölünmüş. Ham tam metni yapıştırın.',TOO_MANY:'Çok fazla bulgu.',NO_FINDINGS:'Rapor bulgu içermiyor.',MISSING_SUMMARY:'Tam özet eksik.',COUNT_MISMATCH:'Özet ile bulgu sayıları uyuşmuyor. Rapor kesilmiş olabilir.',FILE:'Dosya okunamadı.'
+}};
+let lang='en', report=null, prev=null, err='', cmpErr='', epoch=0;
+const t=k=>translations[lang][k]||k;
+function el(tag,cls,content){const e=document.createElement(tag);if(cls)e.className=cls;if(content!==undefined)e.textContent=content;return e;}
+function hide(id,flag){$(id).classList.toggle('hide',flag);}
+function errors(){for(const [id,key] of [['err',err],['compareErr',cmpErr]]){$(id).hidden=!key;$(id).textContent=key?t(key):'';}}
+function render(){errors();hide('empty',!!report);hide('overview',!report);hide('findings',!report);hide('diffpanel',!report||!prev);
+if(!report){for(const id of ['header','status','number','counts','track','rows','diffs'])$(id).replaceChildren();return;}
+hide('demoBanner',!report.demo);
+const status=H.overall(report);$('status').className='status '+status.toLowerCase();$('status').textContent=t(status);
+$('number').textContent=report.rows.length+' '+t('checked');$('header').textContent=report.header;
+$('counts').replaceChildren();$('track').replaceChildren();
+$('track').setAttribute('aria-label',H.statuses.map(s=>s+' '+report.counts[s]).join(', '));
+for(const s of H.statuses){const n=report.counts[s], card=el('div','metric '+s.toLowerCase());card.append(el('strong','',n),el('span','',s));$('counts').append(card);const seg=el('div',s.toLowerCase());seg.style.width=(n/report.rows.length*100)+'%';$('track').append(seg);}
+$('summaryHint').textContent=t('summaryHint');renderRows();renderDiff();}
+function renderRows(){if(!report)return;
+const q=$('search').value.toLowerCase().trim(), f=$('filter').value, g=$('group').value;
+const rows=report.rows.filter(r=>(f==='all'||r.status===f)&&(g==='all'||H.group(r.id)===g)&&(!q||(r.id+' '+r.detail).toLowerCase().includes(q))).sort((a,b)=>H.statuses.indexOf(a.status)-H.statuses.indexOf(b.status)||a.id.localeCompare(b.id));
+$('visible').textContent=rows.length+' '+t('of')+' '+report.rows.length+' '+t('checked');
+$('rows').replaceChildren();if(!rows.length)$('rows').append(el('p','muted',t('none')));
+for(const r of rows){const row=el('div','rowcheck'), content=el('div');row.append(el('span','checkpill '+r.status.toLowerCase(),r.status));content.append(el('div','identifier',r.id),el('div','group',t(H.group(r.id))),el('p','detail',r.detail));
+if(r.status==='UNKNOWN'&&['peers.count','peers.height','peers.diversity','version.peers'].includes(r.id))content.append(el('p','detail',t('peerNote')));
+row.append(content);$('rows').append(row);}
+}
+function compact(c){return H.statuses.filter(s=>c[s]).map(s=>s+' '+c[s]).join(' · ')||t('absent');}
+function renderDiff(){if(!report||!prev){$('diffs').replaceChildren();return;}const d=H.compare(report,prev), types=['added','removed','changed','same'];
+$('diffs').replaceChildren(el('p','small muted',types.map(k=>t(k)+': '+d.filter(x=>x.type===k).length).join(' · ')));
+const changed=d.filter(x=>x.type!=='same');if(!changed.length)$('diffs').append(el('p','muted',t('noDiff')));
+for(const x of changed){const node=el('div','diff');node.append(el('div','identifier',x.id),el('div','muted',t(x.type)+' · '+compact(x.before)+' → '+compact(x.after)));$('diffs').append(node);}}
+function analyze(){++epoch;report=null;prev=null;err='';cmpErr='';try{report=H.parse($('input').value);}catch(e){err=e.message;}render();}
+function compare(){prev=null;cmpErr='';try{if(!report)throw new Error('currentFirst');const p=H.parse($('previous').value);if(p.demo!==report.demo)throw new Error('mixed');prev=p;}catch(e){cmpErr=e.message;}render();}
+function translate(){document.documentElement.lang=lang;$('lang').textContent=lang==='en'?'Türkçe':'English';for(const e of document.querySelectorAll('[data-i]'))e.textContent=t(e.dataset.i);$('search').placeholder=t('filterText');$('search').setAttribute('aria-label',t('filterText'));$('filter').setAttribute('aria-label',t('all'));$('group').setAttribute('aria-label',t('areas'));render();}
+$('analyze').addEventListener('click',analyze);
+$('demo').addEventListener('click',()=>{$('input').value=H.demo;$('file').value='';$('previous').value='';$('search').value='';$('filter').value='all';$('group').value='all';analyze();});
+$('clear').addEventListener('click',()=>{$('input').value='';$('file').value='';$('search').value='';$('filter').value='all';$('group').value='all';++epoch;report=null;prev=null;err='';cmpErr='';render();});
+$('input').addEventListener('input',()=>{++epoch;report=null;prev=null;err='';cmpErr='';render();});
+$('previous').addEventListener('input',()=>{prev=null;cmpErr='';render();});
+$('compare').addEventListener('click',compare);
+$('clearPrev').addEventListener('click',()=>{$('previous').value='';prev=null;cmpErr='';render();});
+$('file').addEventListener('change',async()=>{const f=$('file').files[0];if(!f)return;const token=++epoch;report=null;prev=null;err='';cmpErr='';$('input').value='';render();try{if(f.size>H.maxLength)throw new Error('TOO_LARGE');const raw=await f.text();if(token!==epoch)return;$('input').value=raw;analyze();}catch(e){if(token===epoch){err=e.message==='TOO_LARGE'?'TOO_LARGE':'FILE';render();}}});
+for(const id of ['search','filter','group'])$(id).addEventListener(id==='search'?'input':'change',renderRows);
+$('lang').addEventListener('click',()=>{lang=lang==='en'?'tr':'en';translate();});
+$('save').addEventListener('click',()=>{if(!report)return;const url=URL.createObjectURL(new Blob([JSON.stringify(H.safeSummary(report),null,2)+'\n'],{type:'application/json'}));const a=el('a');a.href=url;a.download='anatolianode-health-summary.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);});
+translate();
+})();
+
+</script>
+</body></html>
