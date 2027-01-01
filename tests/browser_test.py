@@ -6,10 +6,15 @@ ROOT=Path(__file__).resolve().parents[1]
 SAMPLE='heartwood doctor: TEST_HOST synthetic fixture\nPASS clock.sync TEST_SENSITIVE <img src=x onerror=alert(1)> [host, system]\nWARN net.firewall example only\nUNKNOWN custom.privateid TEST_ADDRESS\nSummary: 0 fail, 1 warn, 1 pass, 1 unknown, 0 skipped.'
 PREVIOUS='heartwood doctor: synthetic fixture\nFAIL clock.sync example only\nPASS keys.dir example only\nSummary: 1 fail, 0 warn, 1 pass, 0 unknown, 0 skipped.'
 with sync_playwright() as p:
-    options = {}
-    if os.environ.get('CHROMIUM_PATH'):
-        options['executable_path'] = os.environ['CHROMIUM_PATH']
-    browser=p.chromium.launch(**options)
+    engine=os.environ.get('BROWSER_ENGINE','chromium')
+    if engine not in ('chromium','webkit','firefox'):
+        raise ValueError('Unsupported BROWSER_ENGINE')
+    options={}
+    executable=os.environ.get('BROWSER_EXECUTABLE_PATH') or (os.environ.get('CHROMIUM_PATH') if engine=='chromium' else None)
+    if executable:
+        options['executable_path']=executable
+    print(f'Browser engine: {engine}')
+    browser=getattr(p,engine).launch(**options)
     context=browser.new_context(viewport={'width':1280,'height':900},offline=True,accept_downloads=True)
     page=context.new_page()
     requests=[]; errors=[]; dialogs=[]
@@ -81,9 +86,21 @@ with sync_playwright() as p:
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.screenshot(path=str(ROOT/'tests'/'mobile.png'),full_page=True)
     print('PASS 11: mobile width without horizontal overflow')
+    page.locator('#input').fill(SAMPLE)
+    page.locator('#analyze').click()
+    page.locator('#previous').fill(PREVIOUS)
+    page.locator('#compare').click()
+    expect(page.locator('#diffpanel')).to_be_visible()
+    page.locator('#search').fill('TEST_SENSITIVE')
     page.locator('#clear').click()
     expect(page.locator('#empty')).to_be_visible()
     expect(page.locator('#overview')).to_be_hidden()
+    expect(page.locator('#diffpanel')).to_be_hidden()
+    for selector in ('#input','#previous','#search','#file'):
+        expect(page.locator(selector)).to_have_value('')
+    for selector in ('#header','#status','#number','#counts','#track','#rows','#diffs','#visible'):
+        expect(page.locator(selector)).to_have_text('')
+    expect(page.locator('#track')).to_have_attribute('aria-label','')
     assert not requests and not errors and not dialogs, (requests,errors,dialogs)
-    print('PASS 12: clear, no external requests or page errors')
+    print('PASS 12: clear both raw reports and derived data; no external requests or page errors')
     browser.close()
