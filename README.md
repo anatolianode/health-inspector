@@ -40,6 +40,8 @@ node --test tests/*.test.js
 
 [GitHub Actions test results](https://github.com/anatolianode/health-inspector/actions/runs/52832356441). To reproduce the real-browser suite, install Python Playwright and its Chromium browser, then run `python tests/browser_test.py`. Set `CHROMIUM_PATH` only if using a separately installed Chromium executable. v0.1.1 adds a regression test for clearing both reports and CI coverage for Chromium and WebKit. Run `BROWSER_ENGINE=webkit python tests/browser_test.py` after installing the Playwright WebKit browser. Chromium uses browser offline emulation. WebKit blocks all HTTP(S) requests instead, because offline emulation can interfere with WebKit's local file navigation/import; both suites assert zero outbound HTTP(S) requests. WebKit on Linux is not a test of real iPhone Safari; that device test remains pending.
 
+**v0.1.1 verified (December 31, 2026 in Canada / January 1, 2027 UTC):** 41/41 deterministic tests and all 12 browser scenarios in each of Chromium and WebKit passed (65 distinct checks across the two suites). Both browser suites completed without outbound HTTP(S) requests, page errors, or dialogs. [CI results](https://github.com/anatolianode/health-inspector/actions/runs/53067606102). The Linux WebKit test is not real iPhone Safari verification.
+
 ## License
 
 Licensed under the MIT License. See [LICENSE](LICENSE).
