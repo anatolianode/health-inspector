@@ -16,8 +16,8 @@ with sync_playwright() as p:
     print(f'Browser engine: {engine}')
     browser=getattr(p,engine).launch(**options)
     context=browser.new_context(viewport={'width':1280,'height':900},offline=(engine!='webkit'),accept_downloads=True)
-    # WebKit can reject file:// navigation when its emulated network is offline.
-    # Block every HTTP(S) request before loading the local file, then enable offline mode.
+    # WebKit offline emulation can interfere with local file navigation and import.
+    # Instead block all external HTTP(S) requests; the suite also asserts zero requests.
     context.route('http://**/*',lambda route: route.abort())
     context.route('https://**/*',lambda route: route.abort())
     page=context.new_page()
@@ -26,7 +26,8 @@ with sync_playwright() as p:
     page.on('pageerror',lambda e: errors.append(str(e)))
     page.on('dialog',lambda d: (dialogs.append(d.message),d.dismiss()))
     page.goto((ROOT/'index.html').as_uri())
-    context.set_offline(True)
+    if engine!='webkit':
+        context.set_offline(True)
     expect(page.locator('#empty')).to_be_visible()
     print('PASS 1: offline empty state')
     page.locator('#demo').click()
@@ -84,7 +85,11 @@ with sync_playwright() as p:
     with tempfile.TemporaryDirectory() as td:
         path=Path(td)/'sample.txt';path.write_text(SAMPLE)
         page.locator('#file').set_input_files(str(path))
-        expect(page.locator('#overview')).to_be_visible()
+        try:
+            expect(page.locator('#overview')).to_be_visible()
+        except AssertionError:
+            print('File import diagnostic (synthetic fixture only):',page.locator('#err').inner_text())
+            raise
     print('PASS 10: file import')
     page.locator('#demo').click()
     page.set_viewport_size({'width':390,'height':844})
