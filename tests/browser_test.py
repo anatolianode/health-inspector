@@ -15,13 +15,18 @@ with sync_playwright() as p:
         options['executable_path']=executable
     print(f'Browser engine: {engine}')
     browser=getattr(p,engine).launch(**options)
-    context=browser.new_context(viewport={'width':1280,'height':900},offline=True,accept_downloads=True)
+    context=browser.new_context(viewport={'width':1280,'height':900},offline=(engine!='webkit'),accept_downloads=True)
+    # WebKit can reject file:// navigation when its emulated network is offline.
+    # Block every HTTP(S) request before loading the local file, then enable offline mode.
+    context.route('http://**/*',lambda route: route.abort())
+    context.route('https://**/*',lambda route: route.abort())
     page=context.new_page()
     requests=[]; errors=[]; dialogs=[]
     page.on('request',lambda r: requests.append(r.url) if r.url.startswith(('http:','https:')) else None)
     page.on('pageerror',lambda e: errors.append(str(e)))
     page.on('dialog',lambda d: (dialogs.append(d.message),d.dismiss()))
     page.goto((ROOT/'index.html').as_uri())
+    context.set_offline(True)
     expect(page.locator('#empty')).to_be_visible()
     print('PASS 1: offline empty state')
     page.locator('#demo').click()
