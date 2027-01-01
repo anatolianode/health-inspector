@@ -1,10 +1,17 @@
 name: Real browser test
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
 permissions:
   contents: read
 jobs:
-  chromium:
+  browser:
+    name: Offline browser suite (${{ matrix.engine }})
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -23,6 +30,8 @@ jobs:
       - name: Install test browser
         run: |
           python -m pip install playwright==1.51.0
-          python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps ${{ matrix.engine }}
       - name: Run offline browser suite
+        env:
+          BROWSER_ENGINE: ${{ matrix.engine }}
         run: python -u tests/browser_test.py
